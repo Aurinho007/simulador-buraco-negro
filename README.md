@@ -4,25 +4,7 @@ Duas simulações que rodam no navegador. Na primeira, um asteroide ganha massa 
 
 ![Buraco negro com o disco de gás em volta, a luz curvada e o Sol ao lado para comparação](docs/buraco-negro.jpg)
 
-## Como rodar
-
-Você precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo.
-
-```bash
-git clone https://github.com/Aurinho007/simulador-buraco-negro.git
-cd simulador-buraco-negro
-npm install
-npm run dev
-```
-
-Depois abra [localhost:5173](http://localhost:5173). A página se atualiza sozinha quando você edita o código.
-
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | Abre o servidor local |
-| `npm test` | Roda os testes da física |
-| `npm run build` | Confere os tipos e gera o site em `dist/` |
-| `npm run preview` | Mostra o site gerado em `dist/` |
+<!-- Coloque aqui o link para abrir o simulador no navegador. -->
 
 ## Simulação de buraco negro
 
