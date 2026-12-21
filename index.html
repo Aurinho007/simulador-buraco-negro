@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Some massa a um asteroide até ele virar planeta, estrela e, no fim, buraco negro." />
+    <title>Simulação de buraco negro</title>
+  </head>
+  <body data-fase="inicio">
+    <canvas id="ceu" aria-hidden="true"></canvas>
+    <div id="referencias"></div>
+
+    <main>
+      <section id="inicio">
+        <h1>Comece com um asteroide</h1>
+        <button id="comecar" type="button">Adicionar massa</button>
+      </section>
+
+      <section id="painel" aria-label="Simulação">
+        <div id="leitura">
+          <div id="descricao" aria-live="polite">
+            <h2 id="nome"></h2>
+            <p id="frase"></p>
+          </div>
+          <dl id="medidas"></dl>
+        </div>
+
+        <div id="controle">
+          <button id="menos" type="button" aria-label="Tirar massa" title="Tirar massa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+          </button>
+          <div id="regua">
+            <output id="massa" for="seletor"></output>
+            <canvas id="perfil" aria-hidden="true"></canvas>
+            <input id="seletor" type="range" min="0" max="1000" value="0" aria-label="Massa do corpo" />
+          </div>
+          <button id="mais" type="button" aria-label="Adicionar massa" title="Adicionar massa (segure para continuar)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav id="simulacoes" aria-label="Simulações">
+      <a href="index.html" aria-current="page"><span class="longo">Simulação de buraco negro</span><span class="curto">Buraco negro</span></a>
+      <a href="2d.html"><span class="longo">Simulação de órbita</span><span class="curto">Órbita</span></a>
+    </nav>
+
+    <nav id="opcoes" aria-label="Opções">
+      <button id="abrir-modelo" type="button">Como isso é calculado</button>
+      <button id="recomecar" type="button">Recomeçar</button>
+    </nav>
+
+    <dialog id="modelo" aria-labelledby="modelo-titulo">
+      <h2 id="modelo-titulo" tabindex="-1" autofocus>Como isso é calculado</h2>
+      <p>Tamanho, temperatura, brilho e cor vêm de modelos publicados, em função da massa. O interior da estrela não é simulado passo a passo.</p>
+      <dl>
+        <dt>De asteroide a planeta</dt>
+        <dd>Tamanhos interpolados entre corpos reais do Sistema Solar, como Bennu, Vesta, Lua, Terra, Netuno e Saturno. A massa somada é rocha até 2 Terras e, daí em diante, quase toda hidrogênio e hélio.</dd>
+        <dt>De 670 Terras a 0,1 sol</dt>
+        <dd>Planetas gasosos e anãs marrons com 5 bilhões de anos, pelos <a href="http://perso.ens-lyon.fr/isabelle.baraffe/COND03_models" target="_blank" rel="noreferrer">modelos de Baraffe e colegas</a>.</dd>
+        <dt>De 0,1 a 100 sóis</dt>
+        <dd>Estrelas adultas, pela <a href="https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" target="_blank" rel="noreferrer">tabela de Pecaut e Mamajek</a>. Acima de 59 sóis é uma extrapolação.</dd>
+        <dt>De 300 a 200 mil sóis</dt>
+        <dd>Estrela de gás primordial alimentada sem parar, por <a href="https://arxiv.org/abs/1308.4457" target="_blank" rel="noreferrer">Hosokawa e colegas</a>. Entre 100 e 300 sóis, a passagem de um regime ao outro é interpolada.</dd>
+        <dt>Colapso</dt>
+        <dd>Os cálculos dão <a href="https://www.osti.gov/biblio/22654461-maximum-mass-accreting-primordial-supermassive-stars" target="_blank" rel="noreferrer">de 150 mil a 330 mil sóis</a>, conforme o ritmo em que a massa chega. Aqui ele acontece em 200 mil, o último ponto da escala. Estrelas comuns colapsam por outro motivo: o combustível acaba.</dd>
+        <dt>Buraco negro</dt>
+        <dd>Sem rotação. O caminho de cada raio de luz é calculado pela relatividade geral, e a cor do disco segue a temperatura do gás e o movimento dele.</dd>
+      </dl>
+      <p>O tempo é acelerado: as camadas de fora da estrela levariam anos para cair. Cada passo do seletor multiplica a massa. A aparência da superfície e as estrelas ao fundo são ilustrativas.</p>
+      <form method="dialog"><button type="submit">Fechar</button></form>
+    </dialog>
+
+    <p id="falha" role="alert" hidden>Este navegador não conseguiu iniciar o WebGL 2. Ative a aceleração de hardware nas configurações ou abra em outro navegador.</p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

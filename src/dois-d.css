@@ -1,0 +1,146 @@
+/* Complementa style.css: a página 2D usa o mesmo painel, com o lançador no lugar das medidas. */
+.plano #ceu, .plano #ceu:active { cursor: crosshair; }
+.plano #painel { transition: none; }
+.plano #leitura { align-items: flex-end; margin-bottom: 36px; }
+
+.plano #nome { font-size: clamp(1.625rem, 2.7vw, 2.125rem); white-space: normal; }
+#escala { margin-top: 8px; color: var(--apoio); font-variant-numeric: tabular-nums; }
+#aviso { margin-top: 4px; min-height: 3em; max-width: 44ch; text-wrap: pretty; }
+
+#lancador {
+  display: grid;
+  grid-template-columns: auto 320px;
+  gap: 16px 32px;
+  flex: none;
+  pointer-events: auto;
+}
+#lancador label { font-size: 0.8125rem; color: var(--apoio); }
+
+/* Dois modos, um ativo por vez: o escolhido fica claro. */
+#modo {
+  grid-column: 1 / -1;
+  display: flex;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.1);
+}
+#modo label { flex: 1; position: relative; cursor: pointer; }
+#modo input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+#modo span {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--apoio);
+}
+#modo label:hover span { color: var(--texto); }
+#modo input:checked + span { color: #000; background: var(--texto); font-weight: 600; }
+#modo input:focus-visible + span { outline: 2px solid var(--texto); outline-offset: 5px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#pedra {
+  align-self: stretch;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  width: 116px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.8125rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#pedra:hover { background: rgb(255 255 255 / 0.16); }
+#pedra:active { cursor: grabbing; }
+#pedra svg { width: 44px; height: 44px; fill: #a39d95; }
+#pedra svg circle { fill: #6d6862; }
+
+#rapidez { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 4px 8px; }
+#velocidade-valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
+/* Cunha com a forma da própria escala: sobe de leve até a metade, íngreme no fim. */
+.volume { position: relative; grid-column: 1 / -1; height: 44px; }
+.volume span {
+  position: absolute;
+  inset: 5px 12px;
+  clip-path: polygon(0 calc(100% - 3px), 25% 89%, 50% 79%, 65% 69%, 78% 53%, 90% 27%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, var(--texto) calc(var(--t, 0) * 100%), rgb(255 255 255 / 0.28) 0);
+}
+/* A cor separa a marca do ponteiro branco e da parte preenchida. */
+#limites { color: #ffb257; }
+#orbita, #marca-orbita { color: #9fd3ff; }
+[data-modo='soltar'] .do-canhao { display: none; }
+[data-modo='canhao'] #ceu, [data-modo='canhao'] #pedra { cursor: pointer; }
+.marca {
+  position: absolute;
+  top: 0;
+  bottom: -4px;
+  left: calc(12px + (100% - 24px) * var(--em, 0.5));
+  width: 2px;
+  margin-left: -1px;
+  color: #ffb257;
+  background: currentColor;
+}
+#limites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#velocidade {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  border-radius: 6px;
+}
+#velocidade::-webkit-slider-runnable-track { height: 44px; }
+#velocidade::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 44px;
+  background: linear-gradient(var(--texto), var(--texto)) center / 4px 100% no-repeat;
+}
+#velocidade::-moz-range-track { height: 44px; background: none; }
+#velocidade::-moz-range-thumb {
+  width: 24px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--texto), var(--texto)) center / 4px 100% no-repeat;
+}
+#limpar { grid-column: 1 / -1; justify-self: end; height: 32px; margin-top: 2px; font-size: 0.875rem; color: var(--apoio); }
+#limpar:hover { color: var(--texto); }
+#limpar:disabled { visibility: hidden; }
+
+@media (max-width: 1040px) {
+  .plano #leitura { align-items: stretch; }
+  #lancador { width: 100%; grid-template-columns: 116px 1fr; gap: 16px 24px; }
+  #aviso { max-width: none; min-height: 1.5em; }
+}
+@media (max-width: 620px) {
+  .plano #painel { padding-top: 24px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .plano #leitura { margin-bottom: 28px; gap: 12px; }
+  .plano #nome { font-size: 1.5rem; }
+  #escala, #aviso { font-size: 0.875rem; margin-top: 2px; }
+  #aviso { min-height: 3em; }
+  #lancador { width: 100%; grid-template-columns: 104px minmax(0, 1fr); gap: 10px 16px; }
+  #pedra { width: 104px; }
+}

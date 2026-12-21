@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Solte pedras em volta de um asteroide, um planeta, uma estrela ou um buraco negro e veja a gravidade agir." />
+    <title>Simulação de órbita</title>
+  </head>
+  <body data-fase="corpo" data-modo="soltar" class="plano">
+    <canvas id="ceu" aria-label="Espaço em volta do corpo. Clique para soltar uma pedra ou disparar."></canvas>
+
+    <main>
+      <section id="painel" aria-label="Simulação">
+        <div id="leitura">
+          <div id="descricao">
+            <h1 id="nome"></h1>
+            <p id="escala"></p>
+            <p id="aviso" aria-live="polite"></p>
+          </div>
+
+          <div id="lancador">
+            <fieldset id="modo">
+              <legend class="so-leitor">Como a pedra sai</legend>
+              <label><input type="radio" name="modo" value="soltar" checked /><span>Soltar em órbita</span></label>
+              <label><input type="radio" name="modo" value="canhao" /><span>Canhão de Newton</span></label>
+            </fieldset>
+
+            <button id="pedra" type="button">
+              <svg viewBox="-12 -12 24 24" aria-hidden="true">
+                <path d="M-9-2-5-8 1-9 7-6 9 0 6 7 0 9-7 6Z" />
+                <circle cx="-2.5" cy="-2" r="1.8" /><circle cx="3" cy="3" r="1.3" />
+              </svg>
+              <span id="pedra-nome">Pegue a pedra</span>
+            </button>
+
+            <div id="rapidez">
+              <label for="velocidade">Velocidade inicial</label>
+              <output id="velocidade-valor" for="velocidade"></output>
+              <div class="volume">
+                <span aria-hidden="true"></span>
+                <i id="marca-orbita" class="marca do-canhao" aria-hidden="true"></i>
+                <i id="marca" class="marca" aria-hidden="true"></i>
+                <input id="velocidade" type="range" min="0" max="1000" value="0" aria-describedby="limites" />
+              </div>
+              <p id="limites"><span id="orbita" class="do-canhao"></span><span id="escape"></span></p>
+              <button id="limpar" type="button" disabled>Limpar pedras</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="controle">
+          <button id="menos" type="button" aria-label="Tirar massa" title="Tirar massa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+          </button>
+          <div id="regua">
+            <output id="massa" for="seletor"></output>
+            <canvas id="perfil" aria-hidden="true"></canvas>
+            <input id="seletor" type="range" min="0" max="1000" value="0" aria-label="Massa do corpo" />
+          </div>
+          <button id="mais" type="button" aria-label="Adicionar massa" title="Adicionar massa (segure para continuar)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav id="simulacoes" aria-label="Simulações">
+      <a href="index.html"><span class="longo">Simulação de buraco negro</span><span class="curto">Buraco negro</span></a>
+      <a href="2d.html" aria-current="page"><span class="longo">Simulação de órbita</span><span class="curto">Órbita</span></a>
+    </nav>
+
+    <nav id="opcoes" aria-label="Opções">
+      <button id="abrir-modelo" type="button">Como isso é calculado</button>
+      <button id="recomecar" type="button">Recomeçar</button>
+    </nav>
+
+    <dialog id="modelo" aria-labelledby="modelo-titulo">
+      <h2 id="modelo-titulo" tabindex="-1" autofocus>Como isso é calculado</h2>
+      <p>A massa e o tamanho do corpo são os mesmos da simulação de buraco negro. O movimento das pedras é calculado a cada instante.</p>
+      <dl>
+        <dt>Gravidade</dt>
+        <dd>As pedras seguem a relatividade geral para um corpo redondo e sem rotação. Longe de um buraco negro, o resultado é igual ao da gravidade de Newton.</dd>
+        <dt>Pedras</dt>
+        <dd>São leves demais para mover o corpo ou puxar umas às outras. O desenho delas está fora de escala, e não há atrito com atmosferas. Quando uma pedra sai da tela, ela some de vez, mesmo que a gravidade ainda fosse trazê-la de volta.</dd>
+        <dt>Escala</dt>
+        <dd>O corpo ocupa quase sempre o mesmo espaço na tela. Quando ele cresce, é a distância mostrada em volta que aumenta, por isso as pedras parecem se aproximar.</dd>
+        <dt>Dois modos</dt>
+        <dd>Em “Soltar em órbita”, a pedra sai do ponto que você escolher, da direita para a esquerda. No “Canhão de Newton”, ela sai de lado, sempre do mesmo lugar: devagar, cai; mais rápido, cai mais longe; na velocidade certa, o chão se curva tanto quanto ela cai, e ela entra em órbita.</dd>
+        <dt>Altura do tiro</dt>
+        <dd>A pedra sai de uma altura de 35% do raio do corpo, mais alto que qualquer montanha de verdade. Rente ao chão, ela bateria logo. No buraco negro, sai a 5 raios do horizonte.</dd>
+        <dt>Velocidade inicial</dt>
+        <dd>O controle começa em repouso e sobe de leve até a metade, onde ficam as órbitas. Dali em diante acelera cada vez mais, até 99,9% da velocidade da luz. A escala acompanha a gravidade do corpo.</dd>
+        <dt>Marcas de velocidade</dt>
+        <dd>A azul, só no canhão, é a velocidade da órbita em círculo. A laranja é a velocidade exata para nunca mais voltar, a partir do ponto em que a pedra vai sair. Quanto mais perto do corpo, maior. Mesmo com ela, a pedra bate se o corpo estiver no caminho.</dd>
+        <dt>Tempo</dt>
+        <dd>É acelerado, e o ritmo muda com o corpo. O valor aparece embaixo do nome. Quando uma pedra é rápida demais para os olhos, o tempo desacelera até ela sair da tela. Com o canhão, uma volta rente ao corpo leva sempre 7 segundos.</dd>
+        <dt>Perto do buraco negro</dt>
+        <dd>Você vê como quem olha de longe: a pedra fica mais lenta, avermelha e some antes de cruzar o horizonte. Abaixo de 3 raios do horizonte nenhuma órbita se mantém.</dd>
+      </dl>
+      <form method="dialog"><button type="submit">Fechar</button></form>
+    </dialog>
+
+    <script type="module" src="/src/dois-d.ts"></script>
+  </body>
+</html>
